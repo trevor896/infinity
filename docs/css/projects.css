@@ -417,11 +417,8 @@ body {
 
 /* Scroll reveal animations */
 .reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 700ms ease,
-    transform 700ms ease;
+  opacity: 1;
+  transform: none;
 }
 
 .reveal.is-visible {
@@ -480,5 +477,67 @@ body {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+}
+
+.project-card-preview {
+  display: grid;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: rgba(15, 24, 29, 0.7);
+  cursor: zoom-in;
+}
+
+.project-card-preview img {
+  transition: transform 220ms ease;
+}
+
+.project-card-preview:hover img {
+  transform: scale(1.025);
+}
+
+.project-card-preview--empty {
+  aspect-ratio: 1 / 1;
+  color: var(--primary-color);
+  font-size: 1.5rem;
+}
+
+#project-category-analytics .compact-card img {
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+}
+
+#project-category-ui-ux .compact-card img,
+#project-category-branding .compact-card img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+
+#project-category-poster .compact-card img {
+  aspect-ratio: 4 / 5;
+}
+
+.public-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.public-project-links:empty {
+  display: none;
+}
+
+.catalog-error {
+  padding: 2rem;
+  color: var(--muted-text);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card-preview img {
+    transition: none;
   }
 }

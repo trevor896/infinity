@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a1a1f">
+    <title>Infinity | Admin dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/admin.css?v=20261017-project-manager">
+</head>
+<body class="admin-body">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="admin-shell" id="admin-shell" hidden>
+        <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+            <a class="admin-brand" href="index.html" aria-label="Infinity home">
+                <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-infinity"></i></span>
+                <span>infinity<span class="brand-period">.</span></span>
+            </a>
+
+            <div class="sidebar-label">Workspace</div>
+            <nav class="admin-navigation" aria-label="Workspace">
+                <a class="admin-nav-link is-active" href="#overview" data-admin-view-link="overview" aria-current="page">
+                    <i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Overview</span>
+                </a>
+                <a class="admin-nav-link" href="#projects" data-admin-view-link="projects">
+                    <i class="fa-regular fa-folder-open" aria-hidden="true"></i><span>Projects</span>
+                </a>
+                <a class="admin-nav-link" href="#analytics" data-admin-view-link="analytics">
+                    <i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Analytics</span>
+                </a>
+                <a class="admin-nav-link" href="#skills" data-admin-view-link="skills">
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Skills</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <span class="sidebar-note__icon"><i class="fa-solid fa-sparkles" aria-hidden="true"></i></span>
+                    <p>Make your next idea visible.</p>
+                </div>
+                <a class="profile-link" href="about.html">
+                    <span class="profile-avatar" aria-hidden="true">TC</span>
+                    <span class="profile-copy"><strong>Trevor Clever</strong><small>Portfolio owner</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+            </div>
+        </aside>
+
+        <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
+
+        <main class="admin-main" id="main-content">
+            <header class="admin-topbar">
+                <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="admin-sidebar" aria-expanded="false">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <div class="breadcrumbs"><span>Workspace</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><strong id="admin-page-title">Overview</strong></div>
+                <div class="topbar-actions">
+                    <span class="sync-label"><span class="sync-dot" aria-hidden="true"></span><span id="connection-label">Connecting</span></span>
+                    <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh dashboard data" title="Refresh dashboard data">
+                        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                    </button>
+                    <button class="icon-button" id="logout-button" type="button" aria-label="Sign out" title="Sign out">
+                        <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                    </button>
+                    <a class="site-link" href="index.html"><span>View site</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <section class="admin-view" id="admin-view-overview" data-admin-view="overview" aria-labelledby="welcome-title">
+                <section class="welcome-section" aria-labelledby="welcome-title">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR PORTFOLIO, IN FOCUS</p>
+                        <h1 id="welcome-title">Good to see you, Trevor<span class="title-period">.</span></h1>
+                        <p class="welcome-copy">A clear view of the work, skills, and systems behind your portfolio.</p>
+                    </div>
+                    <div class="date-stamp"><i class="fa-regular fa-calendar" aria-hidden="true"></i><time id="current-date"></time></div>
+                </section>
+
+                <section class="metrics-grid" aria-label="Portfolio overview">
+                    <article class="metric-card metric-card--projects">
+                        <div class="metric-topline"><span class="metric-icon"><i class="fa-regular fa-folder-open" aria-hidden="true"></i></span><span class="metric-caption">CONTENT</span></div>
+                        <p class="metric-value" id="project-count">--</p>
+                        <h2>Projects</h2>
+                        <p class="metric-note">In your portfolio catalog</p>
+                        <span class="metric-decoration" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-dots"></i></span>
+                    </article>
+                    <article class="metric-card metric-card--skills">
+                        <div class="metric-topline"><span class="metric-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="metric-caption">CAPABILITIES</span></div>
+                        <p class="metric-value" id="skill-count">--</p>
+                        <h2>Skill groups</h2>
+                        <p class="metric-note" id="skill-detail">Across your profile</p>
+                        <span class="metric-decoration" aria-hidden="true"><i class="fa-solid fa-shapes"></i></span>
+                    </article>
+                    <article class="metric-card metric-card--status">
+                        <div class="metric-topline"><span class="metric-icon"><i class="fa-solid fa-signal" aria-hidden="true"></i></span><span class="metric-caption">SYSTEM</span></div>
+                        <p class="metric-value metric-value--status" id="api-status">Checking</p>
+                        <h2>Portfolio API</h2>
+                        <p class="metric-note" id="api-detail">Checking service connection</p>
+                        <span class="metric-decoration" aria-hidden="true"><i class="fa-solid fa-wave-square"></i></span>
+                    </article>
+                </section>
+
+                <div class="dashboard-grid">
+                    <section class="panel projects-panel" aria-labelledby="projects-title">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="panel-kicker">THE WORK</p>
+                                <h2 id="projects-title">Project catalog</h2>
+                            </div>
+                            <a class="text-link" href="#projects" data-admin-view-link="projects">Manage projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="table-toolbar">
+                            <label class="search-field">
+                                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                <span class="visually-hidden">Search projects</span>
+                                <input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+                            </label>
+                            <label class="filter-field">
+                                <span class="visually-hidden">Filter by category</span>
+                                <select id="category-filter"><option value="all">All categories</option></select>
+                            </label>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="projects-table">
+                                <thead><tr><th scope="col">Project</th><th scope="col">Category</th><th scope="col">Tools</th><th scope="col"><span class="visually-hidden">Links</span></th></tr></thead>
+                                <tbody id="project-rows"><tr><td class="table-message" colspan="4">Loading portfolio projects...</td></tr></tbody>
+                            </table>
+                        </div>
+                        <div class="table-footer"><span id="project-result-count">Loading catalog</span><time id="last-synced">Waiting for data</time></div>
+                    </section>
+
+                    <aside class="dashboard-rail" aria-label="Portfolio details">
+                        <section class="panel breakdown-panel" aria-labelledby="breakdown-title">
+                            <div class="panel-heading panel-heading--compact">
+                                <div><p class="panel-kicker">AT A GLANCE</p><h2 id="breakdown-title">Project mix</h2></div>
+                                <span class="panel-heading-icon"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
+                            </div>
+                            <div class="category-list" id="category-breakdown"><p class="muted-message">Waiting for project data</p></div>
+                        </section>
+
+                        <section class="panel skills-panel" aria-labelledby="skills-title">
+                            <div class="panel-heading panel-heading--compact">
+                                <div><p class="panel-kicker">WHAT YOU BRING</p><h2 id="skills-title">Skills snapshot</h2></div>
+                                <a class="panel-heading-icon panel-heading-link" href="about.html#skills" aria-label="View skills on about page"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            </div>
+                            <div id="skills-list" class="skills-list"><p class="muted-message">Loading skill groups</p></div>
+                        </section>
+
+                        <div class="data-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p>Dashboard figures reflect the content currently available from your portfolio API.</p></div>
+                    </aside>
+                </div>
+
+                </section>
+
+                <section class="admin-view" id="admin-view-projects" data-admin-view="projects" aria-labelledby="manager-title" hidden>
+                    <div class="view-heading">
+                        <div>
+                            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR WORK, ORGANIZED</p>
+                            <h1 id="manager-title">Projects<span class="title-period">.</span></h1>
+                            <p class="welcome-copy">Browse and manage every project shown in your portfolio.</p>
+                        </div>
+                        <button class="primary-action" id="add-project-button" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Add project</span></button>
+                    </div>
+                    <section class="panel project-manager" aria-label="Project manager">
+                        <div class="manager-toolbar">
+                            <label class="search-field">
+                                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                <span class="visually-hidden">Search projects</span>
+                                <input id="manager-search" type="search" placeholder="Search by name, tag, or category" autocomplete="off">
+                            </label>
+                            <label class="filter-field">
+                                <span class="visually-hidden">Filter projects by category</span>
+                                <select id="manager-category-filter"><option value="all">All categories</option></select>
+                            </label>
+                            <span class="manager-count" id="manager-count">Loading projects</span>
+                        </div>
+                        <div class="project-manager-grid" id="project-grid" aria-live="polite">
+                            <p class="table-message">Loading your project catalog...</p>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="admin-view" id="admin-view-analytics" data-admin-view="analytics" aria-labelledby="analytics-title" hidden>
+                    <div class="view-heading">
+                        <div>
+                            <p class="eyebrow"><span class="eyebrow-line"></span> VISITORS & ENGAGEMENT</p>
+                            <h1>Analytics<span class="title-period">.</span></h1>
+                            <p class="welcome-copy">Portfolio traffic from your Google Analytics property.</p>
+                        </div>
+                    </div>
+                    <section class="panel analytics-panel" aria-labelledby="analytics-title">
+                        <div class="panel-heading analytics-heading">
+                            <div>
+                                <p class="panel-kicker">GOOGLE ANALYTICS 4</p>
+                                <h2 id="analytics-title">Portfolio traffic</h2>
+                            </div>
+                            <div class="analytics-controls">
+                                <label class="analytics-range-label">
+                                    <span class="visually-hidden">Analytics date range</span>
+                                    <select id="analytics-range">
+                                        <option value="7d">Last 7 days</option>
+                                        <option value="28d" selected>Last 28 days</option>
+                                        <option value="90d">Last 90 days</option>
+                                    </select>
+                                </label>
+                                <button class="icon-button" id="analytics-refresh" type="button" aria-label="Refresh analytics report" title="Refresh analytics report">
+                                    <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="analytics-stats" aria-live="polite">
+                            <article class="analytics-stat"><span>Active users</span><strong id="analytics-active-users">--</strong></article>
+                            <article class="analytics-stat"><span>Sessions</span><strong id="analytics-sessions">--</strong></article>
+                            <article class="analytics-stat"><span>Page views</span><strong id="analytics-page-views">--</strong></article>
+                            <article class="analytics-stat"><span>Engagement rate</span><strong id="analytics-engagement-rate">--</strong></article>
+                        </div>
+                        <div class="analytics-chart-wrap">
+                            <div class="analytics-chart-label"><span>Sessions by day</span><span id="analytics-date-range">Waiting for report</span></div>
+                            <div class="traffic-chart" id="traffic-chart" role="img" aria-label="Daily sessions over the selected period">
+                                <p class="analytics-message">Sign in to load analytics.</p>
+                            </div>
+                        </div>
+                        <p class="analytics-status" id="analytics-status" role="status">Analytics report not loaded.</p>
+                    </section>
+                </section>
+
+                <section class="admin-view" id="admin-view-skills" data-admin-view="skills" aria-labelledby="skills-page-title" hidden>
+                    <div class="view-heading">
+                        <div>
+                            <p class="eyebrow"><span class="eyebrow-line"></span> CAPABILITIES</p>
+                            <h1>Skills<span class="title-period">.</span></h1>
+                            <p class="welcome-copy">The skill groups currently published on your profile.</p>
+                        </div>
+                        <a class="site-link" href="about.html#skills"><span>Edit on profile</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                    <section class="skills-page-grid" id="skills-page-grid" aria-labelledby="skills-page-title">
+                        <h2 class="visually-hidden" id="skills-page-title">Published skill groups</h2>
+                    </section>
+                </section>
+
+                <footer class="dashboard-footer"><span>INFINITY <span class="brand-period">/</span> PORTFOLIO ADMIN</span><span>Last refreshed <time id="footer-refreshed">not yet</time></span></footer>
+                <p class="visually-hidden" id="dashboard-announcement" aria-live="polite"></p>
+            </div>
+        </main>
+    </div>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+        <form class="project-form" id="project-form">
+            <div class="project-dialog-heading">
+                <div>
+                    <p class="panel-kicker">PORTFOLIO CONTENT</p>
+                    <h2 id="project-dialog-title">Add project</h2>
+                </div>
+                <button class="icon-button" id="close-project-dialog" type="button" aria-label="Close project form"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <input id="project-id" name="id" type="hidden">
+            <div class="project-form-grid">
+                <label class="project-form-field project-form-field--wide" for="project-title">Project name<input id="project-title" name="title" maxlength="120" required></label>
+                <label class="project-form-field" for="project-category">Category<input id="project-category" name="category" list="project-category-options" maxlength="60" required><datalist id="project-category-options"><option value="Web"><option value="Analytics"><option value="UI/UX"><option value="Branding"><option value="Poster"></datalist></label>
+                <label class="project-form-field project-form-field--wide" for="project-description">Description<textarea id="project-description" name="description" rows="4" maxlength="1000" required></textarea></label>
+                <label class="project-form-field project-form-field--wide" for="project-tags">Tools & tags<input id="project-tags" name="tags" placeholder="Figma, UI/UX, Prototyping"><small>Separate tags with commas.</small></label>
+                <label class="project-form-field project-form-field--wide" for="project-image">Preview image path or URL<input id="project-image" name="imageUrl" placeholder="assets/Projects/Web/project.png"></label>
+                <label class="project-form-field" for="project-live-url">Project link<input id="project-live-url" name="liveUrl" type="text" placeholder="https://example.com or assets/project.pdf"></label>
+                <label class="project-form-field" for="project-repo-url">Repository link<input id="project-repo-url" name="repoUrl" type="url" placeholder="https://github.com/..."></label>
+            </div>
+            <p class="project-form-status" id="project-form-status" role="status" hidden></p>
+            <div class="project-dialog-actions">
+                <button class="secondary-action" id="cancel-project-dialog" type="button">Cancel</button>
+                <button class="primary-action" id="save-project-button" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i><span>Save project</span></button>
+            </div>
+        </form>
+    </dialog>
+
+    <main class="admin-gate" id="admin-gate" aria-labelledby="gate-title">
+        <section class="admin-gate-panel">
+            <a class="admin-brand admin-gate-brand" href="index.html" aria-label="Infinity home">
+                <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-infinity"></i></span>
+                <span>infinity<span class="brand-period">.</span></span>
+            </a>
+            <p class="panel-kicker">PRIVATE WORKSPACE</p>
+            <h1 id="gate-title">Admin dashboard</h1>
+            <p class="gate-copy" id="gate-message">Checking admin access...</p>
+            <form id="admin-login-form" class="admin-login-form" hidden>
+                <label for="admin-username">Username</label>
+                <input id="admin-username" name="username" type="text" autocomplete="username" required>
+                <label for="admin-password">Password</label>
+                <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+                <button type="submit" class="login-submit"><span>Sign in</span><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i></button>
+            </form>
+            <p class="gate-error" id="login-error" role="alert" hidden></p>
+            <a class="gate-home-link" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to portfolio</a>
+        </section>
+    </main>
+
+    <script src="JS/admin.js?v=20261017-project-manager-2" defer></script>
+</body>
+</html>

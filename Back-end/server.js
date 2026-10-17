@@ -11,6 +11,7 @@ const projectsRouter = require('./routes/projects');
 const skillsRouter = require('./routes/skills');
 const contactRouter = require('./routes/contact');
 const siteRouter = require('./routes/site');
+const adminRouter = require('./routes/admin');
 
 const app = express();
 const port = Number(process.env.PORT || 5000);
@@ -18,9 +19,15 @@ const frontendDir = path.join(__dirname, '../docs');
 
 app.disable('x-powered-by');
 app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      scriptSrcElem: ["'self'", 'https://www.googletagmanager.com'],
+      imgSrc: ["'self'", 'data:', 'https:', 'https://www.googletagmanager.com', 'https://*.google-analytics.com'],
+      connectSrc: ["'self'", 'https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.google.com'],
+    },
+  },
   crossOriginResourcePolicy: { policy: 'cross-origin' },
 }));
-app.use(cors({ origin: true, credentials: true }));
 app.use(morgan('dev'));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -42,6 +49,8 @@ const contactLimiter = rateLimit({
 });
 
 app.use('/api', apiLimiter);
+app.use('/api/admin', adminRouter);
+app.use(cors({ origin: true, credentials: true }));
 app.use('/api/projects', projectsRouter);
 app.use('/api/skills', skillsRouter);
 app.use('/api/contact', contactLimiter, contactRouter);

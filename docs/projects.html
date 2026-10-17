@@ -7,7 +7,10 @@
     <title>Infinity | Projects page</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/projects.css?v=20261017-visible-content">
+    <link rel="stylesheet" href="css/analytics.css">
+    <script src="JS/analytics-config.js" defer></script>
+    <script src="JS/analytics.js" defer></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -43,7 +46,7 @@
         </header>
 
         <nav class="projects-navbar" aria-label="Project categories">
-            <ul>
+            <ul id="project-category-links">
                 <li><a href="#web-showcase" class="active">Web</a></li>
                 <li><a href="#analytics-showcase">Analytics</a></li>
                 <li><a href="#uiux-showcase">UI/UX</a></li>
@@ -52,6 +55,7 @@
             </ul>
         </nav>
 
+        <div id="project-showcases">
         <section class="project-showcase reveal" id="web-showcase" aria-labelledby="web-showcase-title">
             <div class="section-heading">
                 <p class="section-pill">Web</p>
@@ -240,6 +244,7 @@
                 </article>
             </div>
         </section>
+        </div>
 
     </main>
     
@@ -306,115 +311,7 @@
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <script defer src="JS/api.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const navLinks = Array.from(document.querySelectorAll('.projects-navbar a'));
-            const sections = navLinks
-                .map((link) => document.querySelector(link.getAttribute('href')))
-                .filter(Boolean);
-
-            const setActiveLink = (sectionId) => {
-                navLinks.forEach((link) => {
-                    const targetId = link.getAttribute('href');
-                    const matches = targetId === `#${sectionId}`;
-                    link.classList.toggle('active', matches);
-                });
-            };
-
-            if (!sections.length) return;
-
-            const observer = new IntersectionObserver(
-                (entries) => {
-                    const visible = entries
-                        .filter((entry) => entry.isIntersecting)
-                        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-                    if (visible) {
-                        setActiveLink(visible.target.id);
-                    }
-                },
-                {
-                    threshold: [0.3, 0.5, 0.75],
-                    rootMargin: '-10% 0px -20% 0px'
-                }
-            );
-
-            sections.forEach((section) => observer.observe(section));
-            setActiveLink(sections[0].id);
-
-            const lightbox = document.getElementById('project-lightbox');
-            const lightboxImage = document.getElementById('project-lightbox-image');
-            const lightboxTitle = document.getElementById('project-lightbox-title');
-            const closeButton = document.querySelector('.project-lightbox__close');
-
-            const closeLightbox = () => {
-                lightbox.classList.remove('project-lightbox--open');
-                lightbox.setAttribute('aria-hidden', 'true');
-                lightboxImage.src = '';
-                lightboxTitle.textContent = 'Project preview';
-            };
-
-            document.querySelectorAll('.compact-card').forEach((card) => {
-                const image = card.querySelector('img');
-                const title = card.querySelector('h3');
-                if (!image || !title) return;
-
-                const openLightbox = () => {
-                    lightboxImage.src = image.src;
-                    lightboxImage.alt = image.alt;
-                    lightboxTitle.textContent = title.textContent;
-                    lightbox.classList.add('project-lightbox--open');
-                    lightbox.setAttribute('aria-hidden', 'false');
-                };
-
-                card.addEventListener('click', openLightbox);
-                card.addEventListener('keydown', (event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        openLightbox();
-                    }
-                });
-                card.setAttribute('tabindex', '0');
-            });
-
-            if (closeButton) {
-                closeButton.addEventListener('click', closeLightbox);
-            }
-
-            if (lightbox) {
-                lightbox.addEventListener('click', (event) => {
-                    if (event.target.matches('[data-close-lightbox]') || event.target === lightbox) {
-                        closeLightbox();
-                    }
-                });
-            }
-
-            document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape' && lightbox.classList.contains('project-lightbox--open')) {
-                    closeLightbox();
-                }
-            });
-
-            const backToTopButton = document.querySelector('.back-to-top');
-
-            const toggleBackToTopButton = () => {
-                if (!backToTopButton) return;
-                const shouldShow = window.scrollY > 260;
-                backToTopButton.classList.toggle('is-visible', shouldShow);
-            };
-
-            window.addEventListener('scroll', toggleBackToTopButton, { passive: true });
-            toggleBackToTopButton();
-
-            backToTopButton.addEventListener('click', () => {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
+    <script defer src="JS/project-catalog.js"></script>
     <script defer src="JS/reveal.js"></script>
     <script src="JS/mobile-nav.js"></script>
 </body>
